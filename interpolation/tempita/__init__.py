@@ -31,7 +31,7 @@ If there are syntax errors ``TemplateError`` will be raised.
 
 import re
 import sys
-import cgi
+from html import escape as html_escape
 from urllib.parse import quote as url_quote
 import os
 import tokenize
@@ -480,10 +480,10 @@ def html_quote(value, force=True):
     if not isinstance(value, basestring_):
         value = coerce_text(value)
     if sys.version >= "3" and isinstance(value, bytes):
-        value = cgi.escape(value.decode("latin1"), 1)
+        value = html_escape(value.decode("latin1"), quote=True)
         value = value.encode("latin1")
     else:
-        value = cgi.escape(value, 1)
+        value = html_escape(value, quote=True)
     if sys.version < "3":
         if is_unicode(value):
             value = value.encode("ascii", "xmlcharrefreplace")
