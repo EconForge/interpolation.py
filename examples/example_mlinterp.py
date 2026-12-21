@@ -9,7 +9,7 @@ from interpolation.multilinear.fungen import extract_row, tensor_reduction
 
 tensor_reduction(C, l)
 
-ll = np.row_stack([1 - np.array(l), l])
+ll = np.vstack([1 - np.array(l), l])
 ll
 np.einsum("ij,i,j", np.array(C), ll[0, :], ll[1, :])
 

@@ -15,7 +15,7 @@ def mlinspace(smin, smax, orders):
             *[numpy.linspace(smin[i], smax[i], orders[i]) for i in range(len(orders))],
             indexing="ij"
         )
-        return np.row_stack([l.flatten() for l in meshes])
+        return np.vstack([l.flatten() for l in meshes])
 
 
 class LinearSpline:
@@ -46,7 +46,7 @@ class LinearSpline:
     smax = [1,1]
     orders = [5,5]
 
-    f: lambda x: np.row_stack([
+    f: lambda x: np.vstack([
         np.sqrt( x[0,:]**2 + x[1,:]**2 )
         np.pow( x[0,:]**3 + x[1,:]**3, 1.0/3.0 )
     ])
@@ -126,7 +126,7 @@ class LinearSplines:
     smax = [1,1]
     orders = [5,5]
 
-    f: lambda x: np.row_stack([
+    f: lambda x: np.vstack([
         np.sqrt( x[0,:]**2 + x[1,:]**2 )
         np.pow( x[0,:]**3 + x[1,:]**3, 1.0/3.0 )
     ])

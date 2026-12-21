@@ -86,7 +86,7 @@ def complete_polynomial(z, d):
     z : np.ndarray(size=(nvariables, nobservations))
         The degree 1 realization of each variable. For example, if
         variables are `q`, `r`, and `s`, then `z` should be
-        `z = np.row_stack([q, r, s])`
+        `z = np.vstack([q, r, s])`
 
     d : int
         An integer specifying the degree of the complete polynomial
@@ -299,7 +299,7 @@ def complete_polynomial_der(z, d, der):
     z : np.ndarray(size=(nvariables, nobservations))
         The degree 1 realization of each variable. For example, if
         variables are `q`, `r`, and `s`, then `z` should be
-        `z = np.row_stack([q, r, s])`
+        `z = np.vstack([q, r, s])`
 
     d : int
         An integer specifying the degree of the complete polynomial

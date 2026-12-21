@@ -39,7 +39,7 @@ print(mvals.shape)
 point = array([0.5, 0.5])
 
 # many points
-points = row_stack([[0.5, 0.5]] * N)
+points = vstack([[0.5, 0.5]] * N)
 
 
 def ttest_object_api(Obj):
